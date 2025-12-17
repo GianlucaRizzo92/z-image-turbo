@@ -1,0 +1,21 @@
+services:
+  zimage:
+    build: .
+    image: zimage-service:latest
+    container_name: zimage-service
+    ports:
+      - "8000:8000"
+    environment:
+      # se ti serve autenticazione HF:
+      # - HF_TOKEN=xxxxx
+      - HF_HOME=/data/hf
+      - TRANSFORMERS_CACHE=/data/hf/transformers
+      - HF_HUB_CACHE=/data/hf/hub
+    volumes:
+      - ./data:/data
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              capabilities: [gpu]
